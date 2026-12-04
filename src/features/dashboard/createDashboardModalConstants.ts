@@ -1,0 +1,1 @@
+export const CREATE_DASHBOARD_MODAL_ID = 'create-dashboard-modal'
