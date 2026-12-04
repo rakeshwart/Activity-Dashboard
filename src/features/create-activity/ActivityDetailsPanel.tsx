@@ -55,16 +55,28 @@ export function ActivityDetailsPanel({ activity, onClose, onEdit }: Props) {
           customClass="create-activity-panel-title min-w-0 truncate !m-0"
           label={activity.name}
         />
-        <ModusWcButton
-          variant="borderless"
-          color="tertiary"
-          shape="square"
-          size="sm"
-          aria-label="Close activity details"
-          onButtonClick={onClose}
-        >
-          <ModusWcIcon name="close" size="sm" decorative />
-        </ModusWcButton>
+        <div className="flex shrink-0 items-center gap-1">
+          <ModusWcButton
+            variant="borderless"
+            color="tertiary"
+            shape="square"
+            size="sm"
+            aria-label="Edit activity"
+            onButtonClick={onEdit}
+          >
+            <ModusWcIcon name="pencil" size="sm" decorative />
+          </ModusWcButton>
+          <ModusWcButton
+            variant="borderless"
+            color="tertiary"
+            shape="square"
+            size="sm"
+            aria-label="Close activity details"
+            onButtonClick={onClose}
+          >
+            <ModusWcIcon name="close" size="sm" decorative />
+          </ModusWcButton>
+        </div>
       </header>
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-4">
         <div className="flex flex-wrap gap-2">
@@ -85,14 +97,6 @@ export function ActivityDetailsPanel({ activity, onClose, onEdit }: Props) {
         />
         <DetailField label="Activity ID" value={activity.id} />
       </div>
-      <footer className="flex shrink-0 justify-between gap-2 border-t border-(--modus-wc-color-base-200) p-4">
-        <ModusWcButton variant="outlined" color="tertiary" size="sm" onButtonClick={onClose}>
-          Close
-        </ModusWcButton>
-        <ModusWcButton variant="filled" color="primary" size="sm" onButtonClick={onEdit}>
-          Edit
-        </ModusWcButton>
-      </footer>
     </aside>
   )
 }
