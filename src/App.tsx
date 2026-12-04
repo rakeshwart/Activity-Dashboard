@@ -12,7 +12,13 @@ import { ProjectLayout } from './shell/ProjectLayout'
 export default function App() {
   return (
     <ProjectProvider>
-      <BrowserRouter>
+      <BrowserRouter
+        basename={
+          import.meta.env.BASE_URL === '/'
+            ? undefined
+            : import.meta.env.BASE_URL.replace(/\/$/, '')
+        }
+      >
         <Routes>
           <Route path="/" element={<Navigate to="/projects" replace />} />
           <Route element={<AccountsShellLayout />}>

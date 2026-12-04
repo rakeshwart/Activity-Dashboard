@@ -1,5 +1,10 @@
 import { createRoot } from 'react-dom/client'
-import { ModusWcThemeProvider } from '@trimble-oss/moduswebcomponents-react'
+import {
+  ModusWcThemeProvider,
+  setAssetPath,
+} from '@trimble-oss/moduswebcomponents-react'
+
+setAssetPath(import.meta.env.BASE_URL)
 import App from './App'
 import './styles/globals.css'
 
